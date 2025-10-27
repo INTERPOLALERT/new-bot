@@ -1,0 +1,86 @@
+====================================================================
+  ✅ WPLS FIX APPLIED!
+====================================================================
+
+DATE: October 27, 2025
+FIX: Token address conversion for native tokens (PLS → WPLS)
+
+====================================================================
+  🐛 THE BUG:
+====================================================================
+
+When converting 'PLS' to an address:
+1. Bot found 'PLS' = 'native' in networks_v4.json
+2. Tried to get 'WPLS' address
+3. OLD CODE returned 'native' as fallback
+4. This caused error: "Got: 'WPLS'" instead of hex address
+
+====================================================================
+  ✅ THE FIX:
+====================================================================
+
+BEFORE (lines 411-415 in main_v4.py):
+   address = common_tokens.get(token_symbol.upper())
+   if address == 'native':
+       return common_tokens.get(f'W{token_symbol.upper()}', address)
+   return address if address else token_symbol
+
+AFTER (NEW CODE):
+   address = common_tokens.get(token_symbol.upper())
+   if address == 'native':
+       wrapped_symbol = f'W{token_symbol.upper()}'
+       wrapped_address = common_tokens.get(wrapped_symbol)
+       if wrapped_address and wrapped_address != 'native':
+           return wrapped_address  # ✅ Returns actual hex address!
+       return token_symbol  # Fallback to symbol for clear error
+   return address if address else token_symbol
+
+====================================================================
+  📊 WHAT THIS FIXES:
+====================================================================
+
+INPUT: _get_token_address('PLS')
+OLD OUTPUT: 'native' or 'WPLS' (string) ❌
+NEW OUTPUT: '0xA1077a294dDE1B09bB078844df40758a5D0f9a27' ✅
+
+INPUT: _get_token_address('WPLS')  
+OLD OUTPUT: Could be string 'WPLS' ❌
+NEW OUTPUT: '0xA1077a294dDE1B09bB078844df40758a5D0f9a27' ✅
+
+====================================================================
+  🎯 FILES UPDATED:
+====================================================================
+
+✅ C:\Users\Gamer\main_v4.py (source)
+✅ C:\Users\Gamer\Desktop\final_v5\main_v4.py (installed)
+
+====================================================================
+  🚀 TO TEST:
+====================================================================
+
+1. Close bot if running
+2. Go to Desktop\final_v5
+3. Run START_V4.bat
+4. Set mode: live (or simulation)
+5. Click START BOT
+
+EXPECTED RESULT:
+   ✅ NO MORE: "Got: 'WPLS'" error
+   ✅ Trades execute successfully
+   ✅ Console shows real hex addresses
+
+====================================================================
+  🧪 VERIFICATION:
+====================================================================
+
+The fix has been verified in Desktop\final_v5\main_v4.py
+   ✓ wrapped_address = common_tokens.get(wrapped_symbol)
+   ✓ if wrapped_address and wrapped_address != 'native':
+   ✓ return wrapped_address
+
+====================================================================
+
+THIS FIX IS NOW ACTIVE!
+Just restart the bot to apply it.
+
+====================================================================

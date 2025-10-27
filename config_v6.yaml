@@ -1,0 +1,110 @@
+# DEX Trading Bot v4.0 - Configuration File
+# Edit these settings to customize bot behavior
+
+bot:
+  name: "DEX Trading Bot v4.0"
+  version: "4.0.0"
+  mode: "simulation"  # simulation, paper, live
+
+network:
+  default: "pulsechain"
+  auto_switch: false
+  retry_on_failure: true
+  max_retries: 3
+
+trading:
+  enabled_strategies:
+    - arbitrage
+    - yield_farming
+  
+  balance:
+    simulation: 10000.0  # USD
+    paper: 10000.0  # USD
+    live_max: 1000.0  # USD - maximum to risk in live mode
+  
+  execution:
+    auto_execute: false  # Auto-execute trades when opportunity found
+    require_confirmation: true
+    max_slippage: 0.005  # 0.5%
+    gas_price_multiplier: 1.1  # 10% above current gas price
+
+risk_management:
+  enabled: true
+  
+  position:
+    max_size_percent: 0.05  # 5% of balance per trade
+    max_positions: 10
+  
+  stop_loss:
+    enabled: true
+    default_percent: 0.05  # 5%
+    trailing: false
+  
+  take_profit:
+    enabled: true
+    default_percent: 0.10  # 10%
+    partial_exit: false
+  
+  daily_limits:
+    max_loss_percent: 0.10  # 10%
+    max_trades: 50
+
+strategies:
+  arbitrage:
+    enabled: true
+    min_profit_percent: 0.005  # 0.5%
+    max_hops: 3
+    check_interval: 10  # seconds
+  
+  yield_farming:
+    enabled: false
+    min_apy: 0.10  # 10%
+    auto_compound: false
+  
+  liquidity_sniping:
+    enabled: false
+    min_liquidity: 10000  # USD
+  
+  whale_tracking:
+    enabled: false
+    min_tx_value: 100000  # USD
+  
+  grid_trading:
+    enabled: false
+    grid_levels: 10
+    price_range: 0.20  # 20%
+  
+  market_making:
+    enabled: false
+    spread: 0.002  # 0.2%
+  
+  flash_loans:
+    enabled: false
+    min_profit: 0.01  # 1%
+
+notifications:
+  enabled: true
+  console: true
+  file: true
+  discord_webhook: ""
+  telegram_bot_token: ""
+  telegram_chat_id: ""
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  save_to_file: true
+  log_directory: "logs"
+  max_file_size_mb: 10
+  backup_count: 5
+
+state:
+  auto_save: true
+  save_interval: 60  # seconds
+  backup_enabled: true
+  backup_interval: 3600  # seconds (1 hour)
+
+security:
+  encrypt_private_keys: false
+  require_password: false
+  session_timeout: 3600  # seconds (1 hour)
+  max_failed_attempts: 5
